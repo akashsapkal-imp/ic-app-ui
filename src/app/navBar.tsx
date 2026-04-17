@@ -3,14 +3,9 @@ import { ChevronDown, LogOut } from 'lucide-react';
 import { Dropdown } from '../common/Dropdown';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { apiRequest } from '../common/api-request';
-import { useQuery } from '@tanstack/react-query';
 import { MainLogo } from './assests/icons/icons';
-import { useMyRoles } from '../services/queries/rolesQueries';
 import { useState } from 'react';
 import Chatbot from './chatbot';
-import { useMyTeam } from '../services/queries/myTeamQueries';
-import { getNavbarConfigs } from './api/customers/customers';
 
 const Header = () => {
   const pathname = usePathname();
@@ -263,47 +258,6 @@ const Header = () => {
                             </span>
                           </Link>
                         )}
-                      {(myroles?.includes('ADMIN') ||
-                        myroles?.includes('CONFIGURATOR')) && (
-                          <Link href="/app/configuration">
-                            <span
-                              className={
-                                pathname === '/app/configuration'
-                                  ? 'border-b-2 pb-[17px] pt-3 px-[7.5px] relative top-[7px]  border-gray-900 text-gray-900 cursor-pointer'
-                                  : 'text-gray-400 pb-[17px] pt-3 px-[7.5px] relative top-[7px] cursor-pointer'
-                              }
-                            >
-                              Configuration
-                            </span>
-                          </Link>
-                        )}
-                      {myroles?.includes('ADMIN') && (
-                        <Link href="/app/admin/users">
-                          <span
-                            className={
-                              pathname.includes('admin')
-                                ? 'border-b-2 pb-[17px] pt-3 px-[7.5px] relative top-[7px] border-gray-900 text-gray-900 cursor-pointer'
-                                : 'text-gray-400 pb-[17px] pt-3 px-[7.5px] relative top-[7px] cursor-pointer'
-                            }
-                          >
-                            Admin
-                          </span>
-                        </Link>
-                      )}
-
-                      {myroles?.includes('ADMIN') && (
-                        <Link href="/app/config">
-                          <span
-                            className={
-                              pathname === '/app/config'
-                                ? 'border-b-2 pb-[17px] pt-3 px-[7.5px] relative top-[7px]  border-gray-900 text-gray-900 cursor-pointer'
-                                : 'text-gray-400 pb-[17px] pt-3 px-[7.5px] relative top-[7px] cursor-pointer'
-                            }
-                          >
-                            Config
-                          </span>
-                        </Link>
-                      )}
 
                       <div
                         className={`${myroles?.includes('USER') ? 'visible' : 'invisible'
