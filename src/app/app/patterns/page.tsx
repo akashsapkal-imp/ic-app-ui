@@ -195,9 +195,9 @@ export default function PatternsPage() {
     <div className="flex flex-col h-[calc(100vh-54px)] bg-white">
       <div className="w-full max-w-[1200px] mx-auto flex flex-col flex-1 min-h-0">
         {/* Sub-header */}
-        <div className="flex items-center justify-between px-4 py-2 border-b border-[#CED2DA]">
+        <div className="flex items-center justify-between px-4 py-6 border-b border-[#CED2DA]">
           <div className="flex items-center gap-3">
-            <span className="text-[13px] font-semibold text-[#202B37]">
+            <span className="inline-flex items-center h-[32px] px-3 rounded-[6px] bg-[#F9FAFB] text-[13px] font-semibold text-[#202B37]">
               {filtered.length} Patterns
             </span>
             <div className="w-[250px] h-[32px]">

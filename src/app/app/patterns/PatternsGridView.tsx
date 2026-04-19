@@ -173,16 +173,18 @@ export default function PatternsGridView({ data, onRowClick }: PatternsGridViewP
   );
 
   return (
-    <GridView
-      columns={columns}
-      data={data}
-      rowHeight={56}
-      divclassName="min-w-max w-full"
-      theadclassName="sticky top-0 z-10 bg-white"
-      thclassName="text-[12px] font-semibold text-[#637083] uppercase tracking-wide px-4 py-3 text-left whitespace-nowrap border-b border-[#CED2DA]"
-      tdclassName="px-4 py-2 border-b border-[#F2F4F7] align-middle"
-      trclassName="hover:bg-[#F7F8FA] cursor-pointer"
-      emptyPlaceHolderForTable="No patterns found"
-    />
+    <div className="rounded-[12px] border border-[#E5E7EB] overflow-hidden">
+      <GridView
+        columns={columns}
+        data={data}
+        rowHeight={56}
+        divclassName="min-w-max w-full"
+        theadclassName="sticky top-0 z-10 bg-white"
+        thclassName="text-[12px] font-semibold text-[#637083] uppercase tracking-wide px-4 py-3 text-left border-b border-[#CED2DA] whitespace-normal break-words"
+        tdclassName="px-4 py-2 border-b border-[#F2F4F7] align-middle"
+        trclassName="hover:bg-[#F7F8FA] cursor-pointer"
+        emptyPlaceHolderForTable="No patterns found"
+      />
+    </div>
   );
 }
